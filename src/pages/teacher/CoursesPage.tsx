@@ -190,6 +190,12 @@ export default function TeacherCoursesPage() {
                     >
                       Kelola
                     </Link>
+                    <Link
+                      to={`/guru/kursus/${course.id}/kurikulum`}
+                      className="text-sm font-medium text-primary-strong hover:underline"
+                    >
+                      Materi
+                    </Link>
                   </div>
                 </li>
               ))}
