@@ -10,6 +10,7 @@ import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import StudentDashboardPage from './pages/student/DashboardPage'
 import TeacherDashboardPage from './pages/teacher/DashboardPage'
 import TeacherProfilePage from './pages/teacher/ProfilePage'
+import TeacherCoursesPage from './pages/teacher/CoursesPage'
 import AdminDashboardPage from './pages/admin/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
@@ -44,6 +45,7 @@ export const router = createBrowserRouter([
         children: [
           { index: true, element: <TeacherDashboardPage /> },
           { path: 'profil', element: <TeacherProfilePage /> },
+          { path: 'kursus', element: <TeacherCoursesPage /> },
         ],
       },
     ],
