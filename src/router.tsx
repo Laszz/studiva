@@ -12,6 +12,7 @@ import TeacherDashboardPage from './pages/teacher/DashboardPage'
 import TeacherProfilePage from './pages/teacher/ProfilePage'
 import TeacherCoursesPage from './pages/teacher/CoursesPage'
 import CourseFormPage from './pages/teacher/CourseFormPage'
+import CurriculumPage from './pages/teacher/CurriculumPage'
 import AdminDashboardPage from './pages/admin/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
@@ -49,6 +50,7 @@ export const router = createBrowserRouter([
           { path: 'kursus', element: <TeacherCoursesPage /> },
           { path: 'kursus/baru', element: <CourseFormPage /> },
           { path: 'kursus/:id/edit', element: <CourseFormPage /> },
+          { path: 'kursus/:id/kurikulum', element: <CurriculumPage /> },
         ],
       },
     ],
