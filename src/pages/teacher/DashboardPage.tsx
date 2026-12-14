@@ -8,14 +8,7 @@ import { Button } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { Spinner } from '../../components/ui/Spinner'
 import type { TeacherDashboardSummary } from '../../types/database'
-
-type CourseStatus =
-  | 'draft'
-  | 'pending_review'
-  | 'changes_requested'
-  | 'published'
-  | 'rejected'
-  | 'inactive'
+import { statusMeta, type CourseStatus } from '../../lib/course-status'
 
 type TeacherCourse = {
   id: string
@@ -24,17 +17,6 @@ type TeacherCourse = {
   access_type: 'lifetime' | 'subscription'
   price: number | null
   updated_at: string
-}
-
-type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info'
-
-const statusMeta: Record<CourseStatus, { label: string; tone: Tone }> = {
-  draft: { label: 'Draf', tone: 'neutral' },
-  pending_review: { label: 'Menunggu review', tone: 'warning' },
-  changes_requested: { label: 'Perlu revisi', tone: 'info' },
-  published: { label: 'Terbit', tone: 'success' },
-  rejected: { label: 'Ditolak', tone: 'danger' },
-  inactive: { label: 'Nonaktif', tone: 'neutral' },
 }
 
 const summaryStatusKeys: { key: keyof TeacherDashboardSummary; status: CourseStatus }[] = [
@@ -56,7 +38,7 @@ function StatCard({ label, value }: { label: string; value: string | number }) {
 }
 
 export default function TeacherDashboardPage() {
-  const { profile } = useAuth()
+  const { profile, displayName } = useAuth()
   const [summary, setSummary] = useState<TeacherDashboardSummary | null>(null)
   const [courses, setCourses] = useState<TeacherCourse[]>([])
   const [loading, setLoading] = useState(true)
@@ -121,7 +103,7 @@ export default function TeacherDashboardPage() {
         <div>
           <h1 className="text-2xl font-semibold text-text">Ringkasan Guru</h1>
           <p className="mt-1 text-sm text-text-muted">
-            Selamat datang, {profile?.full_name ?? 'Guru'}. Ini ringkasan kursus milikmu.
+            Selamat datang, {displayName ?? 'Guru'}. Ini ringkasan kursus milikmu.
           </p>
         </div>
         <Link
