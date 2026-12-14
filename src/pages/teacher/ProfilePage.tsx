@@ -26,7 +26,7 @@ type FieldErrors = {
 }
 
 export default function TeacherProfilePage() {
-  const { profile } = useAuth()
+  const { profile, refreshProfile } = useAuth()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [displayName, setDisplayName] = useState('')
@@ -183,6 +183,7 @@ export default function TeacherProfilePage() {
       setFile(null)
       if (fileInputRef.current) fileInputRef.current.value = ''
       setNotice('Profil berhasil disimpan.')
+      await refreshProfile()
     } catch {
       setError('Tidak dapat terhubung ke server. Periksa koneksi lalu coba lagi.')
     } finally {
