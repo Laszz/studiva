@@ -357,6 +357,14 @@ export default function CourseFormPage() {
             ? 'Perubahan langsung tersimpan ke kursusmu.'
             : 'Kursus baru disimpan sebagai draf. Ajukan review setelah kurikulum siap.'}
         </p>
+        {courseId && (
+          <Link
+            to={`/guru/kursus/${courseId}/kurikulum`}
+            className="mt-2 inline-block text-sm font-medium text-primary-strong hover:underline"
+          >
+            Atur materi & kurikulum
+          </Link>
+        )}
       </div>
 
       <form onSubmit={handleSubmit} className="max-w-2xl space-y-4" noValidate>
