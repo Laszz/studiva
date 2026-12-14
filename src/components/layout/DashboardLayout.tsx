@@ -6,7 +6,6 @@ import { Button } from '../ui/Button'
 
 type Item = { label: string; to?: string }
 
-// ponytail: menu tanpa `to` = belum ada halamannya, aktifkan saat tugasnya dibangun
 const menus: Record<Role, Item[]> = {
   student: [
     { label: 'Ringkasan', to: '/siswa' },
@@ -16,7 +15,7 @@ const menus: Record<Role, Item[]> = {
   teacher: [
     { label: 'Ringkasan', to: '/guru' },
     { label: 'Profil', to: '/guru/profil' },
-    { label: 'Kursus Saya' },
+    { label: 'Kursus Saya', to: '/guru/kursus' },
     { label: 'Materi' },
   ],
   admin: [
@@ -34,7 +33,7 @@ const roleLabel: Record<Role, string> = {
 }
 
 export function DashboardLayout() {
-  const { profile, signOut } = useAuth()
+  const { profile, displayName, signOut } = useAuth()
   const navigate = useNavigate()
 
   if (!profile) return null
@@ -93,7 +92,7 @@ export function DashboardLayout() {
               {roleLabel[profile.role]}
             </span>
             <span className="truncate text-sm font-medium text-text">
-              {profile.full_name ?? 'Pengguna'}
+              {displayName ?? 'Pengguna'}
             </span>
           </div>
           <Button variant="secondary" size="sm" onClick={handleSignOut}>
