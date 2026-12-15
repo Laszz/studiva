@@ -142,16 +142,17 @@ export default function CurriculumPage() {
       setLessons(lessonRows)
 
       if (lessonRows.length > 0) {
-        const { data: progressData } = await supabase
-          .from('lesson_progress')
-          .select('lesson_id')
-          .in(
-            'lesson_id',
-            lessonRows.map((lesson) => lesson.id),
-          )
+        const { data: progressData } = await supabase.rpc(
+          'course_lesson_progress_counts',
+          { p_course_id: courseId },
+        )
         if (!active) return
         setProgressLessonIds(
-          new Set((progressData ?? []).map((row) => row.lesson_id as string)),
+          new Set(
+            ((progressData ?? []) as { lesson_id: string }[]).map(
+              (row) => row.lesson_id,
+            ),
+          ),
         )
       } else {
         setProgressLessonIds(new Set())
@@ -511,6 +512,12 @@ export default function CurriculumPage() {
                     )}
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <Link
+                      to={`/guru/kursus/${courseId}/kuis`}
+                      className="font-medium text-primary-strong hover:underline"
+                    >
+                      Kuis
+                    </Link>
                     <button
                       type="button"
                       disabled={sectionIndex === 0 || saving}
