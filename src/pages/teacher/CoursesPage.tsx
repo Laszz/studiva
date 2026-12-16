@@ -196,6 +196,12 @@ export default function TeacherCoursesPage() {
                     >
                       Materi
                     </Link>
+                    <Link
+                      to={`/guru/kursus/${course.id}/review`}
+                      className="text-sm font-medium text-primary-strong hover:underline"
+                    >
+                      Review
+                    </Link>
                   </div>
                 </li>
               ))}
