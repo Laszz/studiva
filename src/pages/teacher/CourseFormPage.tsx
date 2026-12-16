@@ -358,12 +358,20 @@ export default function CourseFormPage() {
             : 'Kursus baru disimpan sebagai draf. Ajukan review setelah kurikulum siap.'}
         </p>
         {courseId && (
-          <Link
-            to={`/guru/kursus/${courseId}/kurikulum`}
-            className="mt-2 inline-block text-sm font-medium text-primary-strong hover:underline"
-          >
-            Atur materi & kurikulum
-          </Link>
+          <div className="mt-2 flex flex-wrap gap-3 text-sm">
+            <Link
+              to={`/guru/kursus/${courseId}/kurikulum`}
+              className="font-medium text-primary-strong hover:underline"
+            >
+              Atur materi & kurikulum
+            </Link>
+            <Link
+              to={`/guru/kursus/${courseId}/review`}
+              className="font-medium text-primary-strong hover:underline"
+            >
+              Status review
+            </Link>
+          </div>
         )}
       </div>
 
