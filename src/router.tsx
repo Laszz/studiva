@@ -14,6 +14,8 @@ import TeacherCoursesPage from './pages/teacher/CoursesPage'
 import CourseFormPage from './pages/teacher/CourseFormPage'
 import CurriculumPage from './pages/teacher/CurriculumPage'
 import QuizPage from './pages/teacher/QuizPage'
+import ReviewPage from './pages/teacher/ReviewPage'
+import NotificationsPage from './pages/teacher/NotificationsPage'
 import AdminDashboardPage from './pages/admin/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
@@ -53,6 +55,8 @@ export const router = createBrowserRouter([
           { path: 'kursus/:id/edit', element: <CourseFormPage /> },
           { path: 'kursus/:id/kurikulum', element: <CurriculumPage /> },
           { path: 'kursus/:id/kuis', element: <QuizPage /> },
+          { path: 'kursus/:id/review', element: <ReviewPage /> },
+          { path: 'notifikasi', element: <NotificationsPage /> },
         ],
       },
     ],
