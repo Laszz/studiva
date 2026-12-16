@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
 import { formatDate, formatRupiah } from '../../lib/format'
+import { NotificationBell } from '../../components/NotificationBell'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
@@ -79,6 +80,8 @@ export default function TeacherDashboardPage() {
     }
   }, [profile])
 
+  if (!profile) return null
+
   if (loading) {
     return <Spinner label="Memuat ringkasan…" />
   }
@@ -106,12 +109,23 @@ export default function TeacherDashboardPage() {
             Selamat datang, {displayName ?? 'Guru'}. Ini ringkasan kursus milikmu.
           </p>
         </div>
-        <Link
-          to="/guru/kursus/baru"
-          className="inline-flex h-11 items-center justify-center rounded-md bg-primary-strong px-4 text-base font-medium text-white hover:bg-primary"
-        >
-          Buat kursus
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/guru/kursus/baru"
+            className="inline-flex h-11 items-center justify-center rounded-md bg-primary-strong px-4 text-base font-medium text-white hover:bg-primary"
+          >
+            Buat kursus
+          </Link>
+          <NotificationBell
+            userId={profile.id}
+            allHref="/guru/notifikasi"
+            linkFor={(item) =>
+              item.course_id
+                ? `/guru/kursus/${item.course_id}/review`
+                : '/guru/notifikasi'
+            }
+          />
+        </div>
       </div>
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
