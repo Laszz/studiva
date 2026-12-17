@@ -17,6 +17,12 @@ import QuizPage from './pages/teacher/QuizPage'
 import ReviewPage from './pages/teacher/ReviewPage'
 import NotificationsPage from './pages/teacher/NotificationsPage'
 import AdminDashboardPage from './pages/admin/DashboardPage'
+import AdminUsersPage from './pages/admin/UsersPage'
+import AdminUserDetailPage from './pages/admin/UserDetailPage'
+import AdminReviewQueuePage from './pages/admin/ReviewQueuePage'
+import AdminCourseReviewPage from './pages/admin/AdminCourseReviewPage'
+import AdminCoursesPage from './pages/admin/AdminCoursesPage'
+import AdminCourseDetailPage from './pages/admin/AdminCourseDetailPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
 
@@ -67,7 +73,15 @@ export const router = createBrowserRouter([
       {
         path: '/admin',
         element: <DashboardLayout />,
-        children: [{ index: true, element: <AdminDashboardPage /> }],
+        children: [
+          { index: true, element: <AdminDashboardPage /> },
+          { path: 'pengguna', element: <AdminUsersPage /> },
+          { path: 'pengguna/:id', element: <AdminUserDetailPage /> },
+          { path: 'review', element: <AdminReviewQueuePage /> },
+          { path: 'review/:id', element: <AdminCourseReviewPage /> },
+          { path: 'kursus', element: <AdminCoursesPage /> },
+          { path: 'kursus/:id', element: <AdminCourseDetailPage /> },
+        ],
       },
     ],
   },
