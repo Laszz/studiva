@@ -149,7 +149,7 @@ export default function AdminDashboardPage() {
         </h2>
         <div className="flex flex-wrap gap-3">
           <Link
-            to="/admin/kursus"
+            to="/admin/review"
             className="rounded-md border border-border bg-surface px-4 py-3 text-sm font-medium text-primary-strong hover:bg-surface-muted/20"
           >
             Antrean review kursus
