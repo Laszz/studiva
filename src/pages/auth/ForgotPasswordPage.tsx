@@ -60,7 +60,7 @@ export default function ForgotPasswordPage() {
 
   if (sent) {
     return (
-      <section className="mx-auto max-w-sm py-12">
+      <section className="mx-auto max-w-sm px-4 py-12">
         <h1 className="text-2xl font-semibold text-text">Periksa email kamu</h1>
         <p className="mt-2 text-sm text-text">
           Jika <span className="font-medium">{email.trim()}</span> terdaftar, kami sudah
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <section className="mx-auto max-w-sm py-12">
+    <section className="mx-auto max-w-sm px-4 py-12">
       <h1 className="text-2xl font-semibold text-text">Lupa kata sandi</h1>
       <p className="mt-1 text-sm text-text-muted">
         Masukkan email akun Studiva kamu. Kami akan mengirim tautan untuk mengatur ulang
