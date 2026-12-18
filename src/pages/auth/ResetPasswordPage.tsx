@@ -75,7 +75,7 @@ export default function ResetPasswordPage() {
 
   if (loading) {
     return (
-      <section className="mx-auto max-w-sm py-12">
+      <section className="mx-auto max-w-sm px-4 py-12">
         <p className="text-sm text-text-muted">Memeriksa tautan reset...</p>
       </section>
     )
@@ -83,7 +83,7 @@ export default function ResetPasswordPage() {
 
   if (!recovery || !session) {
     return (
-      <section className="mx-auto max-w-sm py-12">
+      <section className="mx-auto max-w-sm px-4 py-12">
         <h1 className="text-2xl font-semibold text-text">Tautan tidak valid</h1>
         <p className="mt-2 text-sm text-text">
           Tautan reset kata sandi tidak valid atau sudah kedaluwarsa. Minta tautan baru
@@ -100,7 +100,7 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <section className="mx-auto max-w-sm py-12">
+    <section className="mx-auto max-w-sm px-4 py-12">
       <h1 className="text-2xl font-semibold text-text">Atur kata sandi baru</h1>
       <p className="mt-1 text-sm text-text-muted">
         Buat kata sandi baru untuk akun {session.user.email}.
