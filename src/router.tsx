@@ -3,6 +3,7 @@ import { PublicLayout } from './components/layout/PublicLayout'
 import { DashboardLayout } from './components/layout/DashboardLayout'
 import { RoleGuard } from './components/guards/RoleGuard'
 import HomePage from './pages/public/HomePage'
+import PublicPlaceholderPage from './pages/public/PublicPlaceholderPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
@@ -23,6 +24,8 @@ import AdminReviewQueuePage from './pages/admin/ReviewQueuePage'
 import AdminCourseReviewPage from './pages/admin/AdminCourseReviewPage'
 import AdminCoursesPage from './pages/admin/AdminCoursesPage'
 import AdminCourseDetailPage from './pages/admin/AdminCourseDetailPage'
+import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
+import AdminPackagesPage from './pages/admin/AdminPackagesPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
 
@@ -31,6 +34,33 @@ export const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { path: '/', element: <HomePage /> },
+      {
+        path: '/katalog',
+        element: (
+          <PublicPlaceholderPage
+            title="Katalog Kursus"
+            description="Daftar, pencarian, dan filter kursus sedang disiapkan."
+          />
+        ),
+      },
+      {
+        path: '/kursus/:slug',
+        element: (
+          <PublicPlaceholderPage
+            title="Detail Kursus"
+            description="Halaman detail kursus sedang disiapkan."
+          />
+        ),
+      },
+      {
+        path: '/langganan',
+        element: (
+          <PublicPlaceholderPage
+            title="Paket Langganan"
+            description="Halaman pembelian paket langganan sedang disiapkan."
+          />
+        ),
+      },
       { path: '/masuk', element: <LoginPage /> },
       { path: '/daftar', element: <RegisterPage /> },
       { path: '/lupa-password', element: <ForgotPasswordPage /> },
@@ -81,6 +111,8 @@ export const router = createBrowserRouter([
           { path: 'review/:id', element: <AdminCourseReviewPage /> },
           { path: 'kursus', element: <AdminCoursesPage /> },
           { path: 'kursus/:id', element: <AdminCourseDetailPage /> },
+          { path: 'kategori', element: <AdminCategoriesPage /> },
+          { path: 'paket', element: <AdminPackagesPage /> },
         ],
       },
     ],
