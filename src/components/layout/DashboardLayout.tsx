@@ -24,6 +24,8 @@ const menus: Record<Role, Item[]> = {
     { label: 'Pengguna', to: '/admin/pengguna' },
     { label: 'Review', to: '/admin/review' },
     { label: 'Kursus', to: '/admin/kursus' },
+    { label: 'Kategori', to: '/admin/kategori' },
+    { label: 'Paket', to: '/admin/paket' },
     { label: 'Pendapatan' },
   ],
 }
