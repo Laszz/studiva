@@ -85,7 +85,7 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="mx-auto max-w-sm py-12">
+    <section className="mx-auto max-w-sm px-4 py-12">
       <h1 className="text-2xl font-semibold text-text">Masuk</h1>
       <p className="mt-1 text-sm text-text-muted">
         Gunakan akun Studiva kamu untuk melanjutkan.
