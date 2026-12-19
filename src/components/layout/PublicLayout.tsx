@@ -1,6 +1,31 @@
-import { Link, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../../hooks/useAuth'
 import { ROLE_HOME } from '../../types/database'
+
+const publicNav = [
+  { to: '/', label: 'Beranda', end: true },
+  { to: '/katalog', label: 'Katalog' },
+  { to: '/langganan', label: 'Langganan' },
+]
+
+const footerLinks = [
+  {
+    heading: 'Jelajahi',
+    links: [
+      { to: '/', label: 'Beranda' },
+      { to: '/katalog', label: 'Katalog' },
+      { to: '/langganan', label: 'Langganan' },
+    ],
+  },
+  {
+    heading: 'Akun',
+    links: [
+      { to: '/masuk', label: 'Masuk' },
+      { to: '/daftar', label: 'Daftar' },
+      { to: '/lupa-password', label: 'Lupa kata sandi' },
+    ],
+  },
+]
 
 export function PublicLayout() {
   const { session, profile } = useAuth()
@@ -8,45 +33,116 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-svh flex-col bg-canvas">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 lg:min-h-16 lg:flex-nowrap lg:py-0">
           <Link
             to="/"
             className="text-lg font-semibold text-primary-strong"
           >
             Studiva
           </Link>
-          <nav>
+          <nav
+            aria-label="Navigasi utama"
+            className="order-3 flex w-full items-center gap-5 text-sm font-medium sm:gap-7 lg:order-none lg:w-auto"
+          >
+            {publicNav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `whitespace-nowrap py-1 transition-colors hover:text-primary-strong ${
+                    isActive
+                      ? 'font-semibold text-primary-strong underline decoration-2 underline-offset-8'
+                      : 'text-text-muted'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
             {session && profile ? (
               <Link
                 to={ROLE_HOME[profile.role]}
-                className="text-sm font-medium text-primary-strong hover:underline"
+                className="inline-flex h-9 items-center justify-center rounded-md bg-primary-strong px-4 text-sm font-medium text-white transition-colors hover:bg-primary"
               >
                 Dasbor
               </Link>
             ) : (
-              <div className="flex items-center gap-4">
+              <>
                 <Link
                   to="/masuk"
-                  className="text-sm font-medium text-primary-strong hover:underline"
+                  className="inline-flex h-9 items-center justify-center rounded-md border border-primary-strong px-4 text-sm font-medium text-primary-strong transition-colors hover:bg-primary-strong hover:text-white"
                 >
                   Masuk
                 </Link>
                 <Link
                   to="/daftar"
-                  className="rounded-md bg-primary-strong px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-primary"
+                  className="inline-flex h-9 items-center justify-center rounded-md bg-primary-strong px-4 text-sm font-medium text-white transition-colors hover:bg-primary"
                 >
                   Daftar
                 </Link>
-              </div>
+              </>
             )}
-          </nav>
+          </div>
         </div>
       </header>
       <main className="w-full flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-border bg-surface py-4 text-center text-sm text-text-muted">
-        © {new Date().getFullYear()} Studiva
+      <footer className="border-t border-border bg-surface">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12">
+          <Link
+            to="/"
+            className="text-3xl font-semibold tracking-tight text-primary-strong"
+          >
+            Studiva
+          </Link>
+          <p className="mt-2 text-base font-medium text-text sm:text-lg">
+            Belajar terarah untuk siswa SMP &amp; SMA.
+          </p>
+
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
+            <div>
+              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-text">
+                Studiva
+              </h2>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-muted">
+                Platform belajar online yang menyatukan kursus mandiri dan
+                langganan untuk siswa SMP dan SMA.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-text-muted">
+                Kursus, kuis, progres belajar, dan ulasan dalam satu tempat.
+              </p>
+            </div>
+
+            {footerLinks.map((section) => (
+              <div key={section.heading}>
+                <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-text">
+                  {section.heading}
+                </h2>
+                <ul className="mt-3 space-y-2.5">
+                  {section.links.map((link) => (
+                    <li key={link.to}>
+                      <Link
+                        to={link.to}
+                        className="text-sm text-primary-strong transition-colors hover:underline"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-col gap-2 border-t border-border pt-5 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} Studiva. Semua hak dilindungi.</p>
+            <p>Untuk siswa SMP &amp; SMA</p>
+          </div>
+        </div>
       </footer>
     </div>
   )
