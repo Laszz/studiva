@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { GraduationCap } from '@phosphor-icons/react'
 import type { AuthError } from '@supabase/supabase-js'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
@@ -127,103 +128,150 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="mx-auto max-w-sm px-4 py-12">
-      <h1 className="text-2xl font-semibold text-text">Daftar</h1>
-      <p className="mt-1 text-sm text-text-muted">
-        Buat akun Siswa Studiva. Gratis dan tanpa pilihan role.
-      </p>
+    <div className="relative overflow-hidden bg-gradient-to-br from-[#eaf3fb] via-canvas to-white px-4 py-8 sm:py-12">
+      <div
+        className="pointer-events-none absolute -left-24 top-8 size-72 rounded-full bg-primary/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-16 bottom-0 size-80 rounded-full bg-accent/25 blur-3xl"
+        aria-hidden="true"
+      />
+      <section className="relative mx-auto grid w-full max-w-4xl overflow-hidden rounded-xl border border-border bg-surface shadow-[0_24px_70px_rgba(31,41,55,0.12)] lg:min-h-[600px] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="auth-form flex items-center bg-surface px-6 py-10 sm:px-10 lg:order-2 lg:px-12 lg:py-8">
+          <div className="mx-auto w-full max-w-sm">
+            <span
+              className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary-strong"
+              aria-hidden="true"
+            >
+              <GraduationCap size={24} />
+            </span>
+            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-text">
+              Daftar
+            </h1>
+            <p className="mt-1 text-sm text-text-muted">
+              Buat akun Siswa Studiva. Gratis dan tanpa pilihan role.
+            </p>
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-        <Input
-          label="Nama lengkap"
-          type="text"
-          autoComplete="name"
-          autoFocus
-          required
-          maxLength={100}
-          disabled={loading}
-          error={errors.name}
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value)
-            setErrors((prev) => ({ ...prev, name: undefined }))
-          }}
-        />
-        <Input
-          label="Email"
-          type="email"
-          autoComplete="email"
-          required
-          disabled={loading}
-          error={errors.email}
-          value={email}
-          onChange={(event) => {
-            setEmail(event.target.value)
-            setErrors((prev) => ({ ...prev, email: undefined }))
-          }}
-          onBlur={() => setEmail((value) => value.trim())}
-        />
-        <div>
-          <Input
-            label="Kata sandi"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="new-password"
-            required
-            disabled={loading}
-            error={errors.password}
-            value={password}
-            onChange={(event) => {
-              setPassword(event.target.value)
-              setErrors((prev) => ({ ...prev, password: undefined }))
-            }}
-            action={
-              <PasswordToggle
-                shown={showPassword}
-                onToggle={() => setShowPassword((value) => !value)}
+            <form onSubmit={handleSubmit} className="mt-5 space-y-3.5" noValidate>
+              <Input
+                label="Nama lengkap"
+                type="text"
+                autoComplete="name"
+                autoFocus
+                required
+                maxLength={100}
                 disabled={loading}
+                error={errors.name}
+                value={name}
+                onChange={(event) => {
+                  setName(event.target.value)
+                  setErrors((prev) => ({ ...prev, name: undefined }))
+                }}
               />
-            }
-          />
-          <p className="mt-1 text-xs text-text-muted">
-            Minimal 8 karakter, gabungkan huruf dan angka.
-          </p>
+              <Input
+                label="Email"
+                type="email"
+                autoComplete="email"
+                required
+                disabled={loading}
+                error={errors.email}
+                value={email}
+                onChange={(event) => {
+                  setEmail(event.target.value)
+                  setErrors((prev) => ({ ...prev, email: undefined }))
+                }}
+                onBlur={() => setEmail((value) => value.trim())}
+              />
+              <div>
+                <Input
+                  label="Kata sandi"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="new-password"
+                  required
+                  disabled={loading}
+                  error={errors.password}
+                  value={password}
+                  onChange={(event) => {
+                    setPassword(event.target.value)
+                    setErrors((prev) => ({ ...prev, password: undefined }))
+                  }}
+                  action={
+                    <PasswordToggle
+                      shown={showPassword}
+                      onToggle={() => setShowPassword((value) => !value)}
+                      disabled={loading}
+                    />
+                  }
+                />
+                <p className="mt-1 text-xs text-text-muted">
+                  Minimal 8 karakter, gabungkan huruf dan angka.
+                </p>
+              </div>
+              <Input
+                label="Konfirmasi kata sandi"
+                type={showConfirm ? 'text' : 'password'}
+                autoComplete="new-password"
+                required
+                disabled={loading}
+                error={errors.confirm}
+                value={confirm}
+                onChange={(event) => {
+                  setConfirm(event.target.value)
+                  setErrors((prev) => ({ ...prev, confirm: undefined }))
+                }}
+                action={
+                  <PasswordToggle
+                    shown={showConfirm}
+                    onToggle={() => setShowConfirm((value) => !value)}
+                    disabled={loading}
+                  />
+                }
+              />
+              {error && (
+                <p role="alert" className="text-sm text-danger">
+                  {error}
+                </p>
+              )}
+              <Button type="submit" loading={loading} className="w-full">
+                Daftar
+              </Button>
+            </form>
+          </div>
         </div>
-        <Input
-          label="Konfirmasi kata sandi"
-          type={showConfirm ? 'text' : 'password'}
-          autoComplete="new-password"
-          required
-          disabled={loading}
-          error={errors.confirm}
-          value={confirm}
-          onChange={(event) => {
-            setConfirm(event.target.value)
-            setErrors((prev) => ({ ...prev, confirm: undefined }))
-          }}
-          action={
-            <PasswordToggle
-              shown={showConfirm}
-              onToggle={() => setShowConfirm((value) => !value)}
-              disabled={loading}
-            />
-          }
-        />
-        {error && (
-          <p role="alert" className="text-sm text-danger">
-            {error}
-          </p>
-        )}
-        <Button type="submit" loading={loading} className="w-full">
-          Daftar
-        </Button>
-      </form>
 
-      <p className="mt-4 text-sm text-text-muted">
-        Sudah punya akun?{' '}
-        <Link to="/masuk" className="font-medium text-primary-strong hover:underline">
-          Masuk
-        </Link>
-      </p>
-    </section>
+        <div className="auth-promo relative hidden min-h-[300px] flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-primary-strong via-[#34526c] to-[#22384d] px-6 py-12 text-center text-white sm:px-10 lg:order-1 lg:flex lg:rounded-xl lg:px-12 lg:py-14">
+          <div
+            className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-accent/25 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-20 -left-16 size-64 rounded-full bg-primary/40 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute right-6 top-6 size-24 opacity-30 [background-image:radial-gradient(#ffffff_1.5px,transparent_1.5px)] [background-size:12px_12px]"
+            aria-hidden="true"
+          />
+          <span className="relative rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white/90">
+            Sudah terdaftar?
+          </span>
+          <h2 className="relative mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            Sudah punya akun?
+          </h2>
+          <p className="relative mt-3 max-w-xs text-sm leading-relaxed text-white/80 sm:text-base">
+            Masuk ke akun Studiva kamu untuk melanjutkan kursus, kuis, dan
+            progres belajar.
+          </p>
+          <Link
+            to="/masuk"
+            viewTransition
+            className="relative mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-md border border-white/60 bg-white/10 px-6 text-sm font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-white hover:text-primary-strong focus-visible:outline-accent"
+          >
+            Masuk sekarang
+          </Link>
+        </div>
+      </section>
+    </div>
   )
 }
