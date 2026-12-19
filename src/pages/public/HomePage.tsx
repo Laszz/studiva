@@ -4,11 +4,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  ChalkboardTeacher,
-  Compass,
-  GraduationCap,
+  CheckCircle,
   Star,
 } from '@phosphor-icons/react'
+import heroStudent from '../../assets/hero-student.svg'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
 import { formatRupiah } from '../../lib/format'
@@ -71,22 +70,10 @@ const LEVEL_LABEL: Record<Level, string> = {
   advanced: 'Lanjutan',
 }
 
-const STEPS = [
-  {
-    title: 'Pilih kursus',
-    description: 'Temukan kursus sesuai jenjang, kategori, dan minat belajarmu.',
-    icon: Compass,
-  },
-  {
-    title: 'Belajar bertahap',
-    description: 'Ikuti video, modul, dan kuis yang tersusun rapi.',
-    icon: BookOpen,
-  },
-  {
-    title: 'Pantau progres',
-    description: 'Lanjutkan materi terakhir dan lihat perkembangan belajarmu.',
-    icon: GraduationCap,
-  },
+const FEATURES = [
+  'Kursus terstruktur',
+  'Belajar mandiri',
+  'Langganan fleksibel',
 ]
 
 function getCategoryName(value: RawCourse['categories']): string | null {
@@ -359,107 +346,128 @@ export default function HomePage() {
   const newestCourses = sortNewest(courses).slice(0, 3)
   const startLink = profile ? ROLE_HOME[profile.role] : '/daftar'
   const startLabel = profile ? 'Buka Dasbor' : 'Daftar gratis'
-  const teacherLink = profile?.role === 'teacher' ? '/guru' : '/masuk'
-  const teacherLabel =
-    profile?.role === 'teacher' ? 'Buka Dasbor Guru' : 'Masuk sebagai Guru'
 
   return (
     <div>
-      <div className="bg-gradient-to-br from-[#2b455d] via-primary-strong to-[#1f3245] text-white">
+      <div className="relative overflow-hidden bg-gradient-to-br from-[#eaf3fb] via-[#f8f4ed] to-white">
+        <div
+          className="pointer-events-none absolute -left-24 top-8 size-72 rounded-full bg-primary/10 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-16 bottom-0 size-96 rounded-full bg-accent/25 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute left-[44%] top-8 size-32 opacity-25 [background-image:radial-gradient(#6a8eae_1.5px,transparent_1.5px)] [background-size:12px_12px]"
+          aria-hidden="true"
+        />
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden"
+          className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6 lg:py-20"
         >
-          <div
-            className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-accent/20 blur-3xl"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-32 -left-24 size-80 rounded-full bg-primary/35 blur-3xl"
-            aria-hidden="true"
-          />
-          <div className="relative mx-auto grid w-full max-w-6xl gap-10 px-4 py-14 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-white">
-                <GraduationCap
-                  size={15}
-                  className="text-accent"
-                  aria-hidden="true"
-                />{' '}
-                Untuk siswa SMP &amp; SMA
-              </p>
-              <h1
-                id="hero-heading"
-                className="mt-5 max-w-2xl text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+          <div>
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary-strong">
+              <span className="h-px w-7 bg-primary-strong" aria-hidden="true" />
+              Untuk siswa SMP &amp; SMA
+            </p>
+            <h1
+              id="hero-heading"
+              className="mt-4 max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-primary-strong sm:text-5xl lg:text-6xl"
+            >
+              Belajar lebih terarah, siap melangkah.
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-text-muted sm:text-lg">
+              Studiva menyatukan kursus mandiri dan langganan dalam satu tempat:
+              pilih materi sesuai jenjang, ikuti modul dan kuis, lalu pantau
+              progres belajarmu.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                to={startLink}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-primary-strong px-5 text-base font-medium text-white transition-colors hover:bg-[#33506a]"
               >
-                Belajar lebih terarah, siap melangkah.
-              </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85">
-                Studiva menyatukan kursus mandiri dan langganan dalam satu
-                tempat: pilih materi sesuai jenjang, ikuti modul dan kuis, lalu
-                pantau progres belajarmu.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  to={startLink}
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-surface px-5 text-base font-medium text-primary-strong transition-colors hover:bg-canvas focus-visible:outline-accent"
-                >
-                  {startLabel}
-                  <ArrowRight size={17} aria-hidden="true" />
-                </Link>
-                <Link
-                  to="/katalog"
-                  className="inline-flex h-11 items-center justify-center rounded-md border border-white/30 bg-white/5 px-5 text-base font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-accent"
-                >
-                  Jelajahi katalog
-                </Link>
-              </div>
-              <p className="mt-4 text-sm text-white/80">
-                Sudah punya akun?{' '}
-                <Link
-                  to="/masuk"
-                  className="font-medium text-white underline decoration-accent decoration-2 underline-offset-2 hover:text-accent focus-visible:outline-accent"
-                >
-                  Masuk di sini
-                </Link>
-              </p>
+                {startLabel}
+                <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/katalog"
+                className="inline-flex h-11 items-center justify-center rounded-md border border-primary-strong/25 bg-surface px-5 text-base font-medium text-primary-strong transition-colors hover:border-primary-strong/50 hover:bg-white"
+              >
+                Jelajahi katalog
+              </Link>
             </div>
+            <p className="mt-4 text-sm text-text-muted">
+              Sudah punya akun?{' '}
+              <Link
+                to="/masuk"
+                className="font-semibold text-primary-strong underline underline-offset-2 hover:text-primary"
+              >
+                Masuk di sini
+              </Link>
+            </p>
+            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-text">
+              {FEATURES.map((feature) => (
+                <li key={feature} className="flex items-center gap-1.5">
+                  <CheckCircle
+                    size={17}
+                    weight="fill"
+                    className="text-primary"
+                    aria-hidden="true"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="rounded-xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm sm:p-5">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-sm font-semibold text-white">
-                  Peta belajar di Studiva
-                </h2>
-                <span className="rounded-full border border-accent/30 bg-accent/15 px-2.5 py-1 text-xs font-semibold text-white">
-                  3 langkah
-                </span>
+          <div className="relative mx-auto w-full max-w-[340px] sm:max-w-[460px]">
+            <div
+              className="absolute left-1/2 top-1/2 aspect-square w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[14px] border-primary/20 bg-white/50"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute left-1/2 top-1/2 aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10"
+              aria-hidden="true"
+            />
+            <img
+              src={heroStudent}
+              alt="Ilustrasi siswa Studiva membawa buku dan tas"
+              width={640}
+              height={640}
+              decoding="async"
+              className="relative z-10 mx-auto w-full max-w-[300px] drop-shadow-[0_18px_30px_rgba(63,95,122,0.16)] sm:max-w-[390px] lg:max-w-[430px]"
+            />
+            <div className="absolute right-0 top-3 z-20 flex items-center gap-2.5 rounded-xl border border-border/70 bg-surface/95 px-3 py-2 shadow-lg backdrop-blur-sm sm:right-2 sm:top-8 sm:gap-3 sm:px-3.5 sm:py-2.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-accent/25 text-primary-strong sm:size-9">
+                <BookOpen size={18} aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-text">
+                  3 langkah belajar
+                </p>
+                <p className="text-[11px] text-text-muted">
+                  Pilih, pelajari, pantau
+                </p>
               </div>
-              <ol className="mt-4 space-y-3">
-                {STEPS.map((step, index) => {
-                  const Icon = step.icon
-                  return (
-                    <li
-                      key={step.title}
-                      className="flex items-start gap-3 rounded-lg border border-white/10 bg-white/[0.06] p-3"
-                    >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-md bg-accent/15 text-accent">
-                        <Icon size={20} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-white">
-                          <span className="mr-1.5 text-accent">
-                            {String(index + 1).padStart(2, '0')}
-                          </span>
-                          {step.title}
-                        </p>
-                        <p className="mt-0.5 text-sm leading-relaxed text-white/80">
-                          {step.description}
-                        </p>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ol>
+            </div>
+            <div className="absolute bottom-8 left-0 z-20 flex items-center gap-2.5 rounded-xl border border-border/70 bg-surface/95 px-3 py-2 shadow-lg backdrop-blur-sm sm:bottom-12 sm:left-2 sm:gap-3 sm:px-3.5 sm:py-2.5">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-warning/15 sm:size-9">
+                <Star
+                  size={18}
+                  weight="fill"
+                  className="text-warning"
+                  aria-hidden="true"
+                />
+              </span>
+              <div>
+                <p className="text-xs font-semibold text-text">
+                  Ulasan transparan
+                </p>
+                <p className="text-[11px] text-text-muted">
+                  Dari ulasan siswa
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -655,41 +663,6 @@ export default function HomePage() {
             ))}
           </ul>
         )}
-      </section>
-
-      <section
-        aria-labelledby="guru-heading"
-        className="relative overflow-hidden rounded-xl bg-primary-strong px-6 py-8 text-white sm:px-10 sm:py-10"
-      >
-        <div
-          className="pointer-events-none absolute -bottom-20 -right-16 size-64 rounded-full bg-accent/20 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              <ChalkboardTeacher size={16} aria-hidden="true" /> Untuk Guru
-            </p>
-            <h2
-              id="guru-heading"
-              className="mt-2 text-2xl font-semibold tracking-tight"
-            >
-              Bagikan keahlianmu di Studiva.
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/80">
-              Susun kursus, modul, video, dan kuis untuk siswa SMP dan SMA.
-              Akun Guru dikelola oleh Admin Studiva; jika kamu sudah memiliki
-              akses, masuk ke dasbor Guru untuk mulai mengajar.
-            </p>
-          </div>
-          <Link
-            to={teacherLink}
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-surface px-5 text-base font-medium text-primary-strong transition-colors hover:bg-canvas"
-          >
-            {teacherLabel}
-            <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
       </section>
       </div>
     </div>
