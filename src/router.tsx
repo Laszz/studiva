@@ -3,6 +3,7 @@ import { PublicLayout } from './components/layout/PublicLayout'
 import { DashboardLayout } from './components/layout/DashboardLayout'
 import { RoleGuard } from './components/guards/RoleGuard'
 import HomePage from './pages/public/HomePage'
+import CatalogPage from './pages/public/CatalogPage'
 import PublicPlaceholderPage from './pages/public/PublicPlaceholderPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
@@ -34,15 +35,7 @@ export const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { path: '/', element: <HomePage /> },
-      {
-        path: '/katalog',
-        element: (
-          <PublicPlaceholderPage
-            title="Katalog Kursus"
-            description="Daftar, pencarian, dan filter kursus sedang disiapkan."
-          />
-        ),
-      },
+      { path: '/katalog', element: <CatalogPage /> },
       {
         path: '/kursus/:slug',
         element: (
