@@ -44,6 +44,52 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .auth-form {
+    view-transition-name: auth-form;
+  }
+
+  .auth-promo {
+    view-transition-name: auth-promo;
+  }
+}
+
+@keyframes auth-panel-reveal {
+  0%,
+  49.99% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+::view-transition-group(auth-form) {
+  z-index: 1;
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-group(auth-promo) {
+  z-index: 2;
+  animation-duration: 600ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-old(auth-form),
+::view-transition-old(auth-promo) {
+  animation: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+
+::view-transition-new(auth-form),
+::view-transition-new(auth-promo) {
+  animation: auth-panel-reveal 600ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  mix-blend-mode: normal;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -51,5 +97,11 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
