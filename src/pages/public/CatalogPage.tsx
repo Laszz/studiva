@@ -362,8 +362,13 @@ export default function CatalogPage() {
   ])
 
   useEffect(() => {
-    if (searchRef.current && searchRef.current.value !== query) {
-      searchRef.current.value = query
+    const input = searchRef.current
+    if (
+      input &&
+      document.activeElement !== input &&
+      input.value !== query
+    ) {
+      input.value = query
     }
   }, [query])
 
@@ -382,6 +387,7 @@ export default function CatalogPage() {
   }
 
   const resetFilters = () => {
+    if (searchRef.current) searchRef.current.value = ''
     setSearchParams(new URLSearchParams(), { replace: true })
   }
 
