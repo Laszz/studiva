@@ -4,6 +4,8 @@ import { DashboardLayout } from './components/layout/DashboardLayout'
 import { RoleGuard } from './components/guards/RoleGuard'
 import HomePage from './pages/public/HomePage'
 import CatalogPage from './pages/public/CatalogPage'
+import CourseDetailPage from './pages/public/CourseDetailPage'
+import PaymentStatusPage from './pages/public/PaymentStatusPage'
 import PublicPlaceholderPage from './pages/public/PublicPlaceholderPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
@@ -36,15 +38,8 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/katalog', element: <CatalogPage /> },
-      {
-        path: '/kursus/:slug',
-        element: (
-          <PublicPlaceholderPage
-            title="Detail Kursus"
-            description="Halaman detail kursus sedang disiapkan."
-          />
-        ),
-      },
+      { path: '/kursus/:slug', element: <CourseDetailPage /> },
+      { path: '/pembayaran/:orderId', element: <PaymentStatusPage /> },
       {
         path: '/langganan',
         element: (
