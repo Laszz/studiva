@@ -9,13 +9,19 @@ import { Button } from '../../components/ui/Button'
 import { PasswordToggle } from '../../components/ui/PasswordToggle'
 import { ROLE_HOME } from '../../types/database'
 
-type Notice = { notice?: string; email?: string }
+type Notice = { notice?: string; email?: string; from?: string }
 
 export default function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const { session, profile } = useAuth()
   const notice = location.state as Notice | null
+  const from =
+    typeof notice?.from === 'string' &&
+    notice.from.startsWith('/') &&
+    !notice.from.startsWith('//')
+      ? notice.from
+      : null
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -31,8 +37,11 @@ export default function LoginPage() {
       void supabase.auth.signOut()
       return
     }
-    navigate(ROLE_HOME[profile.role], { replace: true })
-  }, [session, profile, navigate])
+    navigate(
+      profile.role === 'student' && from ? from : ROLE_HOME[profile.role],
+      { replace: true },
+    )
+  }, [session, profile, navigate, from])
 
   const handleResend = async () => {
     if (!notice?.email || resend === 'sending') return
