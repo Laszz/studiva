@@ -61,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === 'SIGNED_OUT') setRecovery(false)
       setSession(next)
       if (next?.user) {
-        setLoading(true)
+        if (event === 'SIGNED_IN') setLoading(true)
         void loadProfile(next.user.id)
       } else {
         setProfile(null)
