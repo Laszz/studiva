@@ -11,6 +11,7 @@ const menus: Record<Role, Item[]> = {
     { label: 'Ringkasan', to: '/siswa' },
     { label: 'Katalog Saya' },
     { label: 'Progres Belajar' },
+    { label: 'Profil', to: '/siswa/profil' },
   ],
   teacher: [
     { label: 'Ringkasan', to: '/guru' },
