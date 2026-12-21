@@ -6,12 +6,13 @@ import HomePage from './pages/public/HomePage'
 import CatalogPage from './pages/public/CatalogPage'
 import CourseDetailPage from './pages/public/CourseDetailPage'
 import PaymentStatusPage from './pages/public/PaymentStatusPage'
-import PublicPlaceholderPage from './pages/public/PublicPlaceholderPage'
+import PlansPage from './pages/public/PlansPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import StudentDashboardPage from './pages/student/DashboardPage'
+import StudentProfilePage from './pages/student/ProfilePage'
 import TeacherDashboardPage from './pages/teacher/DashboardPage'
 import TeacherProfilePage from './pages/teacher/ProfilePage'
 import TeacherCoursesPage from './pages/teacher/CoursesPage'
@@ -40,15 +41,7 @@ export const router = createBrowserRouter([
       { path: '/katalog', element: <CatalogPage /> },
       { path: '/kursus/:slug', element: <CourseDetailPage /> },
       { path: '/pembayaran/:orderId', element: <PaymentStatusPage /> },
-      {
-        path: '/langganan',
-        element: (
-          <PublicPlaceholderPage
-            title="Paket Langganan"
-            description="Halaman pembelian paket langganan sedang disiapkan."
-          />
-        ),
-      },
+      { path: '/langganan', element: <PlansPage /> },
       { path: '/masuk', element: <LoginPage /> },
       { path: '/daftar', element: <RegisterPage /> },
       { path: '/lupa-password', element: <ForgotPasswordPage /> },
@@ -61,7 +54,10 @@ export const router = createBrowserRouter([
       {
         path: '/siswa',
         element: <DashboardLayout />,
-        children: [{ index: true, element: <StudentDashboardPage /> }],
+        children: [
+          { index: true, element: <StudentDashboardPage /> },
+          { path: 'profil', element: <StudentProfilePage /> },
+        ],
       },
     ],
   },
