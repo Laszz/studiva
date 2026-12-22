@@ -9,7 +9,7 @@ type Item = { label: string; to?: string }
 const menus: Record<Role, Item[]> = {
   student: [
     { label: 'Ringkasan', to: '/siswa' },
-    { label: 'Katalog Saya' },
+    { label: 'Kursus Saya', to: '/siswa/kursus' },
     { label: 'Progres Belajar' },
     { label: 'Profil', to: '/siswa/profil' },
   ],
