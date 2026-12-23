@@ -164,5 +164,75 @@ Deno.serve(async (req) => {
     return json({ error: 'processing_failed', message: 'Gagal memproses notifikasi.' }, 500)
   }
 
+  const result = (data ?? {}) as { access_granted?: boolean; order_id?: string }
+
+  if (result.access_granted === true && typeof result.order_id === 'string') {
+    const resendKey = Deno.env.get('RESEND_API_KEY')
+    const emailFrom = Deno.env.get('EMAIL_FROM')
+
+    if (resendKey && emailFrom) {
+      try {
+        const { data: order } = await admin
+          .from('orders')
+          .select('user_id, amount, paid_at, courses(title)')
+          .eq('id', result.order_id)
+          .maybeSingle()
+        const courseValue = order?.courses as
+          | { title?: string }
+          | { title?: string }[]
+          | null
+          | undefined
+        const course = Array.isArray(courseValue) ? courseValue[0] : courseValue
+
+        if (order?.user_id) {
+          const { data: userData, error: userError } =
+            await admin.auth.admin.getUserById(order.user_id)
+          const email = userData.user?.email
+
+          if (!userError && email) {
+            const courseTitle = String(course?.title ?? 'Kursus Studiva')
+            const amount = new Intl.NumberFormat('id-ID', {
+              style: 'currency',
+              currency: 'IDR',
+              maximumFractionDigits: 0,
+            }).format(Number(order.amount ?? 0))
+            const paidAt = order.paid_at
+              ? new Intl.DateTimeFormat('id-ID', {
+                  dateStyle: 'long',
+                  timeStyle: 'short',
+                }).format(new Date(order.paid_at))
+              : ''
+
+            const emailResponse = await fetch('https://api.resend.com/emails', {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${resendKey}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                from: emailFrom,
+                to: [email],
+                subject: `Konfirmasi pembayaran kursus ${courseTitle}`,
+                text: `Pembayaran kursus ${courseTitle} sebesar ${amount} berhasil. Akses kursus sudah aktif.${
+                  paidAt ? ` Dibayar ${paidAt}.` : ''
+                }`,
+              }),
+            })
+
+            if (!emailResponse.ok) {
+              console.error(
+                'midtrans-webhook email error',
+                emailResponse.status,
+                (await emailResponse.text()).slice(0, 300),
+              )
+            }
+          }
+        }
+      } catch (emailError) {
+        console.error('midtrans-webhook email failed', String(emailError))
+      }
+    }
+  }
+
   return json({ ok: true, ...(data ?? {}) })
 })
