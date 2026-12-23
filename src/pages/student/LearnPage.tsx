@@ -947,9 +947,17 @@ export default function LearnPage() {
                   key={section.id}
                   className="rounded-lg border border-border bg-surface p-4"
                 >
-                  <h3 className="break-words text-sm font-semibold text-text">
-                    {sectionIndex + 1}. {section.title}
-                  </h3>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="min-w-0 break-words text-sm font-semibold text-text">
+                      {sectionIndex + 1}. {section.title}
+                    </h3>
+                    <Link
+                      to={`/siswa/kursus/${course.slug}/kuis/${section.id}`}
+                      className="inline-flex min-h-11 items-center text-sm font-medium text-primary-strong hover:underline"
+                    >
+                      Kuis modul
+                    </Link>
+                  </div>
                   {section.lessons.length === 0 ? (
                     <p className="mt-2 text-sm text-text-muted">
                       Belum ada pelajaran.
