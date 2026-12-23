@@ -34,6 +34,7 @@ type EnrollmentRow = {
 type ProgressRow = {
   course_id: string
   progress_percent: number
+  completed_at: string | null
   updated_at: string
 }
 
@@ -50,6 +51,7 @@ type CourseItem = {
   source: AccessSource
   accessible: boolean
   progress: number
+  completed: boolean
   updatedAt: string
   categoryName: string | null
   thumbnailUrl: string | null
@@ -80,7 +82,7 @@ function timeValue(value: string): number {
 
 function statusKey(item: CourseItem): FilterKey {
   if (!item.accessible) return 'locked'
-  if (item.progress >= 100) return 'completed'
+  if (item.completed) return 'completed'
   if (item.progress > 0) return 'in_progress'
   return 'not_started'
 }
@@ -118,7 +120,7 @@ export default function StudentCoursesPage() {
             .order('created_at', { ascending: false }),
           supabase
             .from('course_progress')
-            .select('course_id, progress_percent, updated_at')
+            .select('course_id, progress_percent, completed_at, updated_at')
             .eq('user_id', userId),
           supabase
             .from('subscriptions')
@@ -175,6 +177,7 @@ export default function StudentCoursesPage() {
           source,
           accessible,
           progress: clampPercent(progress?.progress_percent ?? 0),
+          completed: Boolean(progress?.completed_at),
           updatedAt: progress?.updated_at ?? enrolledAt ?? '',
           categoryName: first(course.categories)?.name ?? null,
           thumbnailUrl: course.thumbnail_path
