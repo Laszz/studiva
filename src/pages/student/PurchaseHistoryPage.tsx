@@ -80,7 +80,7 @@ const ORDER_STATUS: Record<
     label: 'Menunggu pembayaran',
     tone: 'warning',
     message:
-      'Selesaikan pembayaran di Midtrans sebelum batas waktu. Akses kursus baru aktif setelah pembayaran terverifikasi oleh sistem.',
+      'Selesaikan pembayaran sebelum batas waktu. Akses kursus baru aktif setelah pembayaran terverifikasi.',
   },
   paid: {
     label: 'Pembayaran berhasil',
@@ -118,10 +118,6 @@ function formatDateTime(value: string): string {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(new Date(value))
-}
-
-function providerLabel(provider: string): string {
-  return provider === 'midtrans' ? 'Midtrans' : provider
 }
 
 export default function PurchaseHistoryPage() {
@@ -583,8 +579,7 @@ export default function PurchaseHistoryPage() {
                                     </Badge>
                                   </div>
                                   <p className="mt-2 text-sm text-text">
-                                    {formatRupiah(payment.amount)} ·{' '}
-                                    {providerLabel(payment.provider)}
+                                    {formatRupiah(payment.amount)}
                                   </p>
                                   <p className="mt-1 text-xs text-text-muted">
                                     Dibuat {formatDateTime(payment.created_at)}
