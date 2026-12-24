@@ -17,6 +17,7 @@ import LearnPage from './pages/student/LearnPage'
 import StudentQuizPage from './pages/student/QuizPage'
 import StudentPurchaseHistoryPage from './pages/student/PurchaseHistoryPage'
 import StudentSubscriptionsPage from './pages/student/StudentSubscriptionsPage'
+import StudentCertificatesPage from './pages/student/StudentCertificatesPage'
 import StudentProfilePage from './pages/student/ProfilePage'
 import TeacherDashboardPage from './pages/teacher/DashboardPage'
 import TeacherProfilePage from './pages/teacher/ProfilePage'
@@ -66,6 +67,7 @@ export const router = createBrowserRouter([
           { path: 'kursus/:slug/kuis/:sectionId', element: <StudentQuizPage /> },
           { path: 'transaksi', element: <StudentPurchaseHistoryPage /> },
           { path: 'langganan', element: <StudentSubscriptionsPage /> },
+          { path: 'sertifikat', element: <StudentCertificatesPage /> },
           { path: 'profil', element: <StudentProfilePage /> },
         ],
       },
