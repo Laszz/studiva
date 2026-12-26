@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
+import { NotificationBell } from '../../components/NotificationBell'
 import { Badge } from '../../components/ui/Badge'
 import { Button } from '../../components/ui/Button'
 import { EmptyState } from '../../components/ui/EmptyState'
@@ -464,12 +465,25 @@ export default function StudentDashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="min-w-0">
-        <h1 className="text-2xl font-semibold text-text">Ringkasan Siswa</h1>
-        <p className="mt-1 text-base text-text-muted">
-          Halo, {profile.full_name || 'Siswa'}. Lanjutkan belajar dan pantau
-          akses kursusmu di sini.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-semibold text-text">Ringkasan Siswa</h1>
+          <p className="mt-1 text-base text-text-muted">
+            Halo, {profile.full_name || 'Siswa'}. Lanjutkan belajar dan pantau
+            akses kursusmu di sini.
+          </p>
+        </div>
+        <NotificationBell
+          userId={profile.id}
+          allHref="/siswa/notifikasi"
+          linkFor={(item) =>
+            item.type.startsWith('payment_')
+              ? '/siswa/transaksi'
+              : item.type.startsWith('subscription_')
+                ? '/siswa/langganan'
+                : '/siswa/notifikasi'
+          }
+        />
       </div>
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
