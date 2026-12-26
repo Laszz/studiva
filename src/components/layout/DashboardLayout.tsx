@@ -12,6 +12,8 @@ const menus: Record<Role, Item[]> = {
     { label: 'Kursus Saya', to: '/siswa/kursus' },
     { label: 'Langganan Saya', to: '/siswa/langganan' },
     { label: 'Sertifikat', to: '/siswa/sertifikat' },
+    { label: 'Ulasan Saya', to: '/siswa/ulasan' },
+    { label: 'Notifikasi', to: '/siswa/notifikasi' },
     { label: 'Progres Belajar' },
     { label: 'Riwayat Pembelian', to: '/siswa/transaksi' },
     { label: 'Profil', to: '/siswa/profil' },
