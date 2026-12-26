@@ -267,10 +267,9 @@ export default function HomePage() {
               .select('user_id, display_name')
               .in('user_id', teacherIds),
             supabase
-              .from('reviews')
+              .from('public_reviews')
               .select('course_id, rating')
-              .in('course_id', courseIds)
-              .eq('is_visible', true),
+              .in('course_id', courseIds),
           ])
 
           if (!active) return
