@@ -195,10 +195,9 @@ export default function CourseDetailPage() {
           .maybeSingle()
 
         const reviewsResult = await supabase
-          .from('reviews')
+          .from('public_reviews')
           .select('id, rating, comment, created_at')
           .eq('course_id', rawCourse.id)
-          .eq('is_visible', true)
           .order('created_at', { ascending: false })
 
         const syllabusResult = await supabase.rpc('course_public_syllabus', {
