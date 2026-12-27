@@ -155,10 +155,10 @@ export default function AdminDashboardPage() {
             Antrean review kursus
           </Link>
           <Link
-            to="/admin/pendapatan"
+            to="/admin/transaksi"
             className="rounded-md border border-border bg-surface px-4 py-3 text-sm font-medium text-primary-strong hover:bg-surface-muted/20"
           >
-            Transaksi & pendapatan
+            Transaksi
           </Link>
         </div>
       </section>
