@@ -36,7 +36,7 @@ const menus: Record<Role, Item[]> = {
     { label: 'Payment events', to: '/admin/payment-events' },
     { label: 'Refund', to: '/admin/refund' },
     { label: 'Moderasi Ulasan', to: '/admin/ulasan' },
-    { label: 'Pendapatan' },
+    { label: 'Laporan', to: '/admin/laporan' },
   ],
 }
 
