@@ -18,6 +18,8 @@ import StudentQuizPage from './pages/student/QuizPage'
 import StudentPurchaseHistoryPage from './pages/student/PurchaseHistoryPage'
 import StudentSubscriptionsPage from './pages/student/StudentSubscriptionsPage'
 import StudentCertificatesPage from './pages/student/StudentCertificatesPage'
+import StudentReviewsPage from './pages/student/StudentReviewsPage'
+import StudentNotificationsPage from './pages/student/StudentNotificationsPage'
 import StudentProfilePage from './pages/student/ProfilePage'
 import TeacherDashboardPage from './pages/teacher/DashboardPage'
 import TeacherProfilePage from './pages/teacher/ProfilePage'
@@ -36,6 +38,10 @@ import AdminCoursesPage from './pages/admin/AdminCoursesPage'
 import AdminCourseDetailPage from './pages/admin/AdminCourseDetailPage'
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
 import AdminPackagesPage from './pages/admin/AdminPackagesPage'
+import AdminTransactionsPage from './pages/admin/AdminTransactionsPage'
+import AdminPaymentEventsPage from './pages/admin/AdminPaymentEventsPage'
+import AdminRefundPage from './pages/admin/AdminRefundPage'
+import AdminReviewsPage from './pages/admin/AdminReviewsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
 
@@ -68,6 +74,8 @@ export const router = createBrowserRouter([
           { path: 'transaksi', element: <StudentPurchaseHistoryPage /> },
           { path: 'langganan', element: <StudentSubscriptionsPage /> },
           { path: 'sertifikat', element: <StudentCertificatesPage /> },
+          { path: 'ulasan', element: <StudentReviewsPage /> },
+          { path: 'notifikasi', element: <StudentNotificationsPage /> },
           { path: 'profil', element: <StudentProfilePage /> },
         ],
       },
@@ -109,6 +117,10 @@ export const router = createBrowserRouter([
           { path: 'kursus/:id', element: <AdminCourseDetailPage /> },
           { path: 'kategori', element: <AdminCategoriesPage /> },
           { path: 'paket', element: <AdminPackagesPage /> },
+          { path: 'transaksi', element: <AdminTransactionsPage /> },
+          { path: 'payment-events', element: <AdminPaymentEventsPage /> },
+          { path: 'refund', element: <AdminRefundPage /> },
+          { path: 'ulasan', element: <AdminReviewsPage /> },
         ],
       },
     ],
