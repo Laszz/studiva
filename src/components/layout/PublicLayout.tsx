@@ -142,6 +142,12 @@ export function PublicLayout() {
             <p>© {new Date().getFullYear()} Studiva. Semua hak dilindungi.</p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link
+                to="/bantuan"
+                className="font-medium text-primary-strong underline-offset-4 hover:underline"
+              >
+                Bantuan
+              </Link>
+              <Link
                 to="/kebijakan-privasi"
                 className="font-medium text-primary-strong underline-offset-4 hover:underline"
               >
