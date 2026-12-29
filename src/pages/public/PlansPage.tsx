@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import {
   CheckCircle,
   Clock,
@@ -258,6 +258,16 @@ export default function PlansPage() {
                         ? 'Menyiapkan pembayaran…'
                         : 'Beli paket'}
                     </Button>
+                    <p className="mt-3 text-center text-xs leading-relaxed text-text-muted">
+                      Dengan membeli paket, kamu menyetujui{' '}
+                      <Link
+                        to="/ketentuan-penggunaan"
+                        className="font-medium text-primary-strong underline-offset-4 hover:underline"
+                      >
+                        Ketentuan Penggunaan
+                      </Link>
+                      .
+                    </p>
 
                     {!session && !authLoading && (
                       <p className="mt-2 text-center text-xs text-text-muted">
