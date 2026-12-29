@@ -138,9 +138,23 @@ export function PublicLayout() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-col gap-2 border-t border-border pt-5 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-border pt-5 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} Studiva. Semua hak dilindungi.</p>
-            <p>Untuk siswa SMP &amp; SMA</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Link
+                to="/kebijakan-privasi"
+                className="font-medium text-primary-strong underline-offset-4 hover:underline"
+              >
+                Kebijakan Privasi
+              </Link>
+              <Link
+                to="/ketentuan-penggunaan"
+                className="font-medium text-primary-strong underline-offset-4 hover:underline"
+              >
+                Ketentuan Penggunaan
+              </Link>
+              <p>Untuk siswa SMP &amp; SMA</p>
+            </div>
           </div>
         </div>
       </footer>
