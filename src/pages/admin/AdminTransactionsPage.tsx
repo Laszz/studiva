@@ -499,11 +499,19 @@ export default function AdminTransactionsPage() {
   if (loadError) {
     return (
       <div className="space-y-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-text">Transaksi</h1>
-          <p className="mt-1 text-sm text-text-muted">
-            Periksa order, pembayaran, dan langganan platform.
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold text-text">Transaksi</h1>
+            <p className="mt-1 text-sm text-text-muted">
+              Periksa order, pembayaran, dan langganan platform.
+            </p>
+          </div>
+          <Link
+            to="/bantuan"
+            className="text-sm font-medium text-primary-strong underline-offset-4 hover:underline"
+          >
+            Buka halaman Bantuan
+          </Link>
         </div>
         <p role="alert" className="text-sm text-danger">
           {loadError}
@@ -909,11 +917,19 @@ export default function AdminTransactionsPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-text">Transaksi</h1>
-        <p className="mt-1 text-sm text-text-muted">
-          Periksa order, pembayaran, dan langganan platform.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold text-text">Transaksi</h1>
+          <p className="mt-1 text-sm text-text-muted">
+            Periksa order, pembayaran, dan langganan platform.
+          </p>
+        </div>
+        <Link
+          to="/bantuan"
+          className="text-sm font-medium text-primary-strong underline-offset-4 hover:underline"
+        >
+          Buka halaman Bantuan
+        </Link>
       </div>
 
       {notice && (
