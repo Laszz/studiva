@@ -236,6 +236,16 @@ export default function RegisterPage() {
               <Button type="submit" loading={loading} className="w-full">
                 Daftar
               </Button>
+              <p className="text-xs leading-relaxed text-text-muted">
+                Pelajari bagaimana Studiva mengelola data kamu di{' '}
+                <Link
+                  to="/kebijakan-privasi"
+                  className="font-medium text-primary-strong underline-offset-4 hover:underline"
+                >
+                  Kebijakan Privasi
+                </Link>
+                .
+              </p>
             </form>
           </div>
         </div>
