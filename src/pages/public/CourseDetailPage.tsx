@@ -675,6 +675,16 @@ export default function CourseDetailPage() {
                     >
                       Beli kursus
                     </Button>
+                    <p className="mt-3 text-center text-xs leading-relaxed text-text-muted">
+                      Dengan melanjutkan pembelian, kamu menyetujui{' '}
+                      <Link
+                        to="/ketentuan-penggunaan"
+                        className="font-medium text-primary-strong underline-offset-4 hover:underline"
+                      >
+                        Ketentuan Penggunaan
+                      </Link>
+                      .
+                    </p>
                     {!session && !authLoading && (
                       <p className="mt-2 text-center text-xs text-text-muted">
                         Kamu akan diarahkan ke halaman masuk.
