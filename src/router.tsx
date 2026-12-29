@@ -42,6 +42,8 @@ import AdminTransactionsPage from './pages/admin/AdminTransactionsPage'
 import AdminPaymentEventsPage from './pages/admin/AdminPaymentEventsPage'
 import AdminRefundPage from './pages/admin/AdminRefundPage'
 import AdminReviewsPage from './pages/admin/AdminReviewsPage'
+import AdminReportsPage from './pages/admin/AdminReportsPage'
+import AdminAuditLogPage from './pages/admin/AdminAuditLogPage'
 import NotFoundPage from './pages/NotFoundPage'
 import ForbiddenPage from './pages/ForbiddenPage'
 
@@ -121,6 +123,8 @@ export const router = createBrowserRouter([
           { path: 'payment-events', element: <AdminPaymentEventsPage /> },
           { path: 'refund', element: <AdminRefundPage /> },
           { path: 'ulasan', element: <AdminReviewsPage /> },
+          { path: 'laporan', element: <AdminReportsPage /> },
+          { path: 'audit-log', element: <AdminAuditLogPage /> },
         ],
       },
     ],
