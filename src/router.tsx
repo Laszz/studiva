@@ -9,6 +9,7 @@ import PaymentStatusPage from './pages/public/PaymentStatusPage'
 import PlansPage from './pages/public/PlansPage'
 import PrivacyPolicyPage from './pages/public/PrivacyPolicyPage'
 import TermsPage from './pages/public/TermsPage'
+import HelpPage from './pages/public/HelpPage'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
@@ -60,6 +61,7 @@ export const router = createBrowserRouter([
       { path: '/langganan', element: <PlansPage /> },
       { path: '/kebijakan-privasi', element: <PrivacyPolicyPage /> },
       { path: '/ketentuan-penggunaan', element: <TermsPage /> },
+      { path: '/bantuan', element: <HelpPage /> },
       { path: '/masuk', element: <LoginPage /> },
       { path: '/daftar', element: <RegisterPage /> },
       { path: '/lupa-password', element: <ForgotPasswordPage /> },
