@@ -288,6 +288,16 @@ export default function PurchaseHistoryPage() {
           Lihat status pesanan dan pembayaran, lalu coba lagi transaksi yang
           gagal atau kedaluwarsa.
         </p>
+        <p className="mt-3 text-sm text-text-muted">
+          Butuh bantuan atau ingin mengajukan refund manual?{' '}
+          <Link
+            to="/bantuan"
+            className="font-medium text-primary-strong underline-offset-4 hover:underline"
+          >
+            Buka halaman Bantuan
+          </Link>
+          .
+        </p>
       </div>
 
       {totalAll === 0 ? (
